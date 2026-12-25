@@ -16,6 +16,10 @@ Live page: https://fierur.github.io/kinarium-showcase/
 | --- | --- |
 | ![Studio Light](assets/studio-light.png) | ![Studio Dark](assets/studio-dark.png) |
 
+| Collection (6 built-in & shop pets) | Popup (Forest Dark) |
+| --- | --- |
+| ![Collection pets](assets/collection-pets.png) | ![Popup Dark](assets/popup-dark.png) |
+
 ## What it does
 
 - **Webpage companion:** Runs inside a closed Shadow DOM with 2D Canvas rendering so it stays isolated from site styles. Detects major `div` blocks to stand on and climb, supports walk, cursor tracking (5-dir / 9-dir), grab, fall to land, head-pat reactions, and click triggers.
