@@ -29,7 +29,7 @@ Live page: https://fierur.github.io/kinarium-showcase/
 - [x] **Effects & Advanced Animation:** `Fall -> Land` chaining, head-pat reaction, Onion Skin, multi-file frame merge/insert, custom loop ranges (`X-Y`), interaction rules, VFX layer with 16:9 screen map, and mid-clip Teleport.
 - [x] **3-Pane Studio, Dark Mode & VI/EN *(Current)*:** Redesigned 3-pane workspace, Forest Dark theme synced with Popup, mouse-wheel horizontal Timeline scrolling, and VI/EN language switch.
 - [ ] **AI Generation *(Next)*:** Multi-action sprite generation presets (Chibi and Padoru) flowing straight into Studio.
-- [ ] **v1.0.0 Launch:** Final hosting setup and Chrome Web Store release.
+- [ ] **v1.0.0 Launch**
 
 ## Links
 
