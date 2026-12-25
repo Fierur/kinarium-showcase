@@ -428,47 +428,6 @@ h1 {
   gap: 4px;
 }
 
-/* Architecture Flow */
-.arch-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 24px;
-  display: grid;
-  gap: 20px;
-}
-
-.arch-flow {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.arch-node {
-  background: var(--surface-soft);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 14px;
-  display: grid;
-  gap: 4px;
-}
-
-.arch-node strong {
-  color: var(--ink);
-  font-size: 0.92rem;
-}
-
-.arch-node span {
-  font-size: 0.82rem;
-  color: var(--muted);
-}
-
-.stack-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
 /* Gallery */
 .media-card {
   background: var(--surface);
@@ -492,24 +451,6 @@ h1 {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.media-placeholder {
-  padding: 20px;
-  text-align: center;
-  display: grid;
-  gap: 6px;
-  justify-items: center;
-  color: var(--muted);
-}
-
-.media-placeholder code {
-  padding: 3px 8px;
-  border-radius: 6px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  font-size: 0.78rem;
-  color: var(--ink);
 }
 
 .media-meta {
@@ -615,9 +556,6 @@ h1 {
   .hero-grid {
     grid-template-columns: 1fr;
   }
-  .arch-flow {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 680px) {
@@ -628,8 +566,7 @@ h1 {
   .nav-links {
     display: none;
   }
-  .grid-2,
-  .arch-flow {
+  .grid-2 {
     grid-template-columns: 1fr;
   }
   .hero {
