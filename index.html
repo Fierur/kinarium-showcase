@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kinarium · Browser Companion Engine &amp; Sprite Studio</title>
+  <meta name="description" content="Zero-framework Chromium MV3 browser companion pet engine and 3-pane Sprite Studio. Engineering case study and product showcase." />
+  <link rel="icon" type="image/png" href="assets/kinarium-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <img src="assets/kinarium-icon.png" alt="Kinarium" />
+        <span>Kinarium</span>
+      </a>
+      <nav class="nav-links" aria-label="Section navigation">
+        <a href="#features" data-i18n="navFeatures">Features</a>
+        <a href="#architecture" data-i18n="navArch">Architecture</a>
+        <a href="#gallery" data-i18n="navGallery">Gallery</a>
+        <a href="#roadmap" data-i18n="navRoadmap">Roadmap</a>
+      </nav>
+      <div class="header-actions">
+        <button id="lang-toggle" class="icon-btn" type="button" aria-label="Switch language">VI</button>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="statusPill">v0.9.11-dev · In Active Development</span>
+          </span>
+          <h1 data-i18n="heroTitle">Interactive 2D companions built for everyday browsing.</h1>
+          <p class="hero-lead" data-i18n="heroLead">
+            Kinarium is a zero-framework Chromium MV3 extension combining an isolated Shadow DOM Canvas pet engine with an Aseprite-inspired 3-pane Sprite Studio right inside the browser.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#gallery" data-i18n="ctaGallery">View Showcase</a>
+            <a class="btn" href="#architecture" data-i18n="ctaArch">Explore Architecture</a>
+            <a class="btn" href="https://github.com/Fierur/kinarium-showcase" data-i18n="ctaRepo">GitHub Case Study</a>
+          </div>
+          <p class="hero-note" data-i18n="heroNote">
+            Closed-source project in pre-release. Source code is private; technical walkthrough and live demo available during interviews.
+          </p>
+        </div>
+
+        <div class="stage-card" aria-label="Interactive mascot preview">
+          <div class="stage-top">
+            <span data-i18n="stageTitle">Live Preview · Original Mascot</span>
+            <span>60 FPS · MV3</span>
+          </div>
+          <div class="stage-screen stage-axes">
+            <div class="mascot-wrap">
+              <svg width="118" height="118" viewBox="0 0 120 120" role="img" aria-label="Kinarium Sprout Mascot">
+                <g transform="translate(0,4)">
+                  <path d="M58 34 C58 20, 44 12, 34 20 C44 26, 52 28, 58 34 Z" fill="#63a35c" stroke="#243a31" stroke-width="3.2" stroke-linejoin="round" />
+                  <path d="M62 34 C62 18, 78 10, 88 18 C78 26, 70 28, 62 34 Z" fill="#7fc072" stroke="#243a31" stroke-width="3.2" stroke-linejoin="round" />
+                  <line x1="60" y1="34" x2="60" y2="44" stroke="#243a31" stroke-width="3.5" stroke-linecap="round" />
+                  <rect x="26" y="42" width="68" height="52" rx="26" fill="#9cd48d" stroke="#243a31" stroke-width="4" />
+                  <ellipse cx="40" cy="70" rx="6" ry="3.5" fill="#f39c9c" opacity="0.65" />
+                  <ellipse cx="80" cy="70" rx="6" ry="3.5" fill="#f39c9c" opacity="0.65" />
+                  <circle cx="46" cy="63" r="4.8" fill="#243a31" />
+                  <circle cx="74" cy="63" r="4.8" fill="#243a31" />
+                  <circle cx="47.6" cy="61.2" r="1.6" fill="#fffdf6" />
+                  <circle cx="75.6" cy="61.2" r="1.6" fill="#fffdf6" />
+                  <path d="M54 71 Q60 76 66 71" fill="none" stroke="#243a31" stroke-width="3.2" stroke-linecap="round" />
+                  <rect x="42" y="92" width="12" height="9" rx="4.5" fill="#7cb96e" stroke="#243a31" stroke-width="3.5" />
+                  <rect x="66" y="92" width="12" height="9" rx="4.5" fill="#7cb96e" stroke="#243a31" stroke-width="3.5" />
+                </g>
+              </svg>
+              <div class="mascot-shadow"></div>
+            </div>
+          </div>
+          <div class="stage-caption">
+            <div class="stage-chips">
+              <span class="chip">Idle</span>
+              <span class="chip">Walk</span>
+              <span class="chip">Climb</span>
+              <span class="chip">VFX</span>
+              <span class="chip">Teleport</span>
+            </div>
+            <span data-i18n="stageNote">Shadow DOM isolated</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="featHeading">Core Engineering Highlights</h2>
+          <p data-i18n="featSub">Designed to stay ultra-light across Chromium browsers while offering game-tool depth inside the Studio.</p>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <span class="card-kicker">Runtime Engine</span>
+            <h3 data-i18n="f1Title">Shadow DOM 2D Canvas Companion</h3>
+            <p data-i18n="f1Body">Isolated rendering avoids host CSS collisions and handles real DOM layout geometry in real time.</p>
+            <ul>
+              <li data-i18n="f1b1">Detects content div surfaces for standing, climbing, falling, and landing</li>
+              <li data-i18n="f1b2">Cursor tracking (5-dir auto-flip / 9-dir grid) and head-pat heart reactions</li>
+              <li data-i18n="f1b3">Declarative rule engine for hold-grab, click combos, and chained actions</li>
+            </ul>
+          </article>
+          <article class="card">
+            <span class="card-kicker">Creator Tooling</span>
+            <h3 data-i18n="f2Title">3-Pane Browser Sprite Studio</h3>
+            <p data-i18n="f2Body">Inspired by Aseprite and PixelLab, built with zero frontend frameworks and no bundler step.</p>
+            <ul>
+              <li data-i18n="f2b1">Visual slice grid, CIELAB + Sobel bg removal, and optional AI cleanup</li>
+              <li data-i18n="f2b2">Red/Blue Onion Skin, pixel X/Y joystick, and mouse-wheel Timeline scrolling</li>
+              <li data-i18n="f2b3">Forest Dark Mode, concise tooltips, and live VI / EN bilingual switching</li>
+            </ul>
+          </article>
+          <article class="card">
+            <span class="card-kicker">Effects &amp; Motion</span>
+            <h3 data-i18n="f3Title">16:9 VFX Simulator &amp; Mid-Clip Teleport</h3>
+            <p data-i18n="f3Body">Visual spatial placement makes complex spell and teleport animations predictable on any screen size.</p>
+            <ul>
+              <li data-i18n="f3b1">3-dot 16:9 screen map (Origin, Teleport Target, VFX Offset)</li>
+              <li data-i18n="f3b2">Loop range (X to Y, N times or infinite) for both character and VFX</li>
+              <li data-i18n="f3b3">Automatic VFX cancellation on grab or interactive interrupts</li>
+            </ul>
+          </article>
+          <article class="card">
+            <span class="card-kicker">Backend &amp; Quality</span>
+            <h3 data-i18n="f4Title">Hardened API, Admin Console &amp; CDP E2E</h3>
+            <p data-i18n="f4Body">Full-stack platform built for safe community sharing and reliable cross-browser behavior.</p>
+            <ul>
+              <li data-i18n="f4b1">Node.js 24 + SQLite + SSE realtime sync and Google OAuth support</li>
+              <li data-i18n="f4b2">Isolated Admin Console with TOTP 2FA, CSRF, CSP, and rate limiting</li>
+              <li data-i18n="f4b3">Automated Chrome &amp; Edge verification via Chrome DevTools Protocol</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="archHeading">System Architecture</h2>
+          <p data-i18n="archSub">Clean separation between browser runtime, creator workspace, realtime backend, and moderation console.</p>
+        </div>
+        <div class="arch-card">
+          <div class="arch-flow">
+            <div class="arch-node">
+              <strong>1. Host Webpage</strong>
+              <span data-i18n="a1">Layout div detection, Shadow DOM isolation, Canvas + VFX layers</span>
+            </div>
+            <div class="arch-node">
+              <strong>2. 3-Pane Studio</strong>
+              <span data-i18n="a2">Vanilla ES Modules, live sandbox, slicing, cleanup, VI/EN &amp; Dark Mode</span>
+            </div>
+            <div class="arch-node">
+              <strong>3. Backend API</strong>
+              <span data-i18n="a3">Node.js 24, SQLite, SSE realtime sync, server-side Pro gating</span>
+            </div>
+            <div class="arch-node">
+              <strong>4. Admin &amp; E2E</strong>
+              <span data-i18n="a4">TOTP 2FA console, CSRF/CSP hardening, Chrome &amp; Edge CDP smoke suite</span>
+            </div>
+          </div>
+          <div class="stack-row">
+            <span class="chip">Chromium MV3</span>
+            <span class="chip">Vanilla ES Modules</span>
+            <span class="chip">HTML5 Canvas 2D</span>
+            <span class="chip">Shadow DOM</span>
+            <span class="chip">Node.js 24</span>
+            <span class="chip">SQLite</span>
+            <span class="chip">SSE Realtime</span>
+            <span class="chip">TOTP 2FA</span>
+            <span class="chip">CDP E2E</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="galHeading">Showcase Gallery</h2>
+          <p data-i18n="galSub">Original Kinarium demo captures. Drop GIF/PNG files into assets/ to replace placeholders automatically.</p>
+        </div>
+        <div class="grid-2">
+          <figure class="media-card">
+            <div class="media-frame">
+              <img src="assets/hero-demo.gif" alt="Kinarium companion climbing and landing demo" onerror="this.hidden=true; this.nextElementSibling.hidden=false;" />
+              <div class="media-placeholder" hidden>
+                <strong>Live Companion Demo</strong>
+                <code>assets/hero-demo.gif</code>
+                <span data-i18n="ph1">Walk, grab, climb div surface, fall and land</span>
+              </div>
+            </div>
+            <figcaption class="media-meta">
+              <strong data-i18n="g1Title">Webpage Companion Physics</strong>
+              <span data-i18n="g1Sub">Shadow DOM sprite loop interacting with real div containers</span>
+            </figcaption>
+          </figure>
+
+          <figure class="media-card">
+            <div class="media-frame">
+              <img src="assets/vfx-teleport.gif" alt="VFX 16:9 simulator and Teleport demo" onerror="this.hidden=true; this.nextElementSibling.hidden=false;" />
+              <div class="media-placeholder" hidden>
+                <strong>VFX &amp; Teleport Demo</strong>
+                <code>assets/vfx-teleport.gif</code>
+                <span data-i18n="ph2">3-dot 16:9 simulator and mid-animation Teleport</span>
+              </div>
+            </div>
+            <figcaption class="media-meta">
+              <strong data-i18n="g2Title">VFX Overlay &amp; Mid-Clip Teleport</strong>
+              <span data-i18n="g2Sub">Synchronized effects with safe interruption handling</span>
+            </figcaption>
+          </figure>
+
+          <figure class="media-card">
+            <div class="media-frame">
+              <img src="assets/studio-light.png" alt="Kinarium 3-pane Studio in Light Mode" onerror="this.hidden=true; this.nextElementSibling.hidden=false;" />
+              <div class="media-placeholder" hidden>
+                <strong>Studio Light Mode</strong>
+                <code>assets/studio-light.png</code>
+                <span data-i18n="ph3">Warm Cream &amp; Deep Forest 3-pane workspace</span>
+              </div>
+            </div>
+            <figcaption class="media-meta">
+              <strong data-i18n="g3Title">3-Pane Studio (Warm Cream Light)</strong>
+              <span data-i18n="g3Sub">Sidebar thumbnails, Live Sandbox, horizontal Timeline &amp; Inspector</span>
+            </figcaption>
+          </figure>
+
+          <figure class="media-card">
+            <div class="media-frame">
+              <img src="assets/studio-dark.png" alt="Kinarium 3-pane Studio in Forest Dark Mode" onerror="this.hidden=true; this.nextElementSibling.hidden=false;" />
+              <div class="media-placeholder" hidden>
+                <strong>Studio Dark Mode</strong>
+                <code>assets/studio-dark.png</code>
+                <span data-i18n="ph4">Forest Dark theme synced with Extension Popup</span>
+              </div>
+            </div>
+            <figcaption class="media-meta">
+              <strong data-i18n="g4Title">3-Pane Studio (Forest Dark)</strong>
+              <span data-i18n="g4Sub">Low-glare editing theme with VI / EN bilingual toggle</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="roadmap">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="roadHeading">Devlog &amp; Roadmap</h2>
+          <p data-i18n="roadSub">Current development milestones leading toward the v1.0.0 Chrome Web Store release.</p>
+        </div>
+        <div class="roadmap-list">
+          <div class="roadmap-item">
+            <span class="step-badge done">DONE</span>
+            <div>
+              <h3 data-i18n="r1Title">v0.9.x Companion &amp; Effects Engine</h3>
+              <p data-i18n="r1Body">Shadow DOM renderer, div ledge climbing, Fall to Land chaining, head-pat reactions, interaction rules, 16:9 VFX map, and mid-clip Teleport.</p>
+            </div>
+          </div>
+          <div class="roadmap-item">
+            <span class="step-badge done">DONE</span>
+            <div>
+              <h3 data-i18n="r2Title">v0.9.11-dev 3-Pane Studio, Dark Mode &amp; VI/EN</h3>
+              <p data-i18n="r2Body">Aseprite-inspired workspace redesign, Forest Dark theme, concise tooltips, mouse-wheel Timeline scrolling, and zero-framework bilingual support.</p>
+            </div>
+          </div>
+          <div class="roadmap-item">
+            <span class="step-badge next">NEXT</span>
+            <div>
+              <h3 data-i18n="r3Title">AI Multi-Action Generator (Chibi &amp; Padoru)</h3>
+              <p data-i18n="r3Body">Character reference locking, style presets for full Chibi packs and lightweight 2-action Padoru mascots, wired straight into Studio.</p>
+            </div>
+          </div>
+          <div class="roadmap-item">
+            <span class="step-badge">PLANNED</span>
+            <div>
+              <h3 data-i18n="r4Title">v1.0.0 Production Launch</h3>
+              <p data-i18n="r4Body">Cloud hosting, production billing, community moderation pipeline, and Chrome Web Store release.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footerNote">© 2026 Kinarium by Fierur · Closed-source extension in active development.</span>
+      <div class="footer-links">
+        <a href="https://github.com/Fierur">GitHub</a>
+        <a href="https://github.com/Fierur/kinarium-showcase">Case Study</a>
+        <a href="#top" data-i18n="backTop">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const VI = {
+      navFeatures: 'Tính năng',
+      navArch: 'Kiến trúc',
+      navGallery: 'Hình ảnh',
+      navRoadmap: 'Lộ trình',
+      statusPill: 'v0.9.11-dev · Đang phát triển',
+      heroTitle: 'Nhân vật 2D tương tác ngay trên mọi trang web.',
+      heroLead: 'Kinarium là tiện ích mở rộng Chromium MV3 không dùng framework, kết hợp bộ chạy pet Canvas cô lập trong Shadow DOM với Studio tạo Sprite Sheet 3 vùng lấy cảm hứng từ Aseprite.',
+      ctaGallery: 'Xem minh họa',
+      ctaArch: 'Xem kiến trúc',
+      ctaRepo: 'Case Study GitHub',
+      heroNote: 'Dự án mã nguồn đóng đang trong giai đoạn hoàn thiện. Demo trực tiếp và phần trình bày kỹ thuật sẵn sàng trong buổi phỏng vấn.',
+      stageTitle: 'Xem thử · Linh vật gốc',
+      stageNote: 'Cô lập Shadow DOM',
+      featHeading: 'Điểm nhấn kỹ thuật',
+      featSub: 'Tối ưu siêu nhẹ trên mọi trình duyệt Chromium nhưng vẫn đủ chiều sâu như một công cụ làm sprite chuyên dụng.',
+      f1Title: 'Bộ chạy pet 2D Canvas (Shadow DOM)',
+      f1Body: 'Chạy cô lập hoàn toàn để không xung đột CSS trang web và tự đọc bố cục thực tế theo thời gian thực.',
+      f1b1: 'Tự nhận diện khối div làm mặt phẳng để đứng, leo, rơi và tiếp đất',
+      f1b2: 'Nhìn theo chuột (5 hướng / 9 hướng) và hiệu ứng tim khi xoa đầu',
+      f1b3: 'Hệ thống quy tắc tương tác cho kéo thả, bấm liên tiếp và nối chuỗi hành động',
+      f2Title: 'Studio tạo Sprite Sheet 3 vùng',
+      f2Body: 'Lấy cảm hứng từ Aseprite & PixelLab, viết hoàn toàn bằng Vanilla ES Modules không cần bundler.',
+      f2b1: 'Lưới cắt trực quan, tách nền CIELAB + Sobel và tùy chọn AI tách nền',
+      f2b2: 'Onion Skin Đỏ/Xanh, joystick chỉnh X/Y và lăn chuột cuộn ngang Timeline',
+      f2b3: 'Nền tối Forest Dark, chú thích ngắn gọn kèm (?) và song ngữ VI / EN',
+      f3Title: 'Mô phỏng VFX 16:9 & Teleport giữa hoạt ảnh',
+      f3Body: 'Căn chỉnh trực quan không gian hiển thị giúp hiệu ứng phép và dịch chuyển khớp trên mọi kích thước màn hình.',
+      f3b1: 'Bản đồ 16:9 gồm 3 chấm (Gốc, Đích Teleport, Vị trí VFX)',
+      f3b2: 'Lặp đoạn khung (X đến Y, lặp N lần hoặc lặp mãi) cho cả nhân vật & VFX',
+      f3b3: 'Tự hủy VFX gọn gàng khi người dùng kéo hoặc ngắt tương tác',
+      f4Title: 'Backend bảo mật, Admin Console & CDP E2E',
+      f4Body: 'Kiến trúc full-stack phục vụ chia sẻ cộng đồng an toàn và kiểm thử tự động trên trình duyệt thật.',
+      f4b1: 'Node.js 24 + SQLite + SSE realtime và đăng nhập Google OAuth',
+      f4b2: 'Admin Console tách biệt với TOTP 2FA, CSRF, CSP và giới hạn tốc độ',
+      f4b3: 'Kiểm thử tự động Chrome & Edge qua Chrome DevTools Protocol',
+      archHeading: 'Kiến trúc hệ thống',
+      archSub: 'Phân tách rõ giữa runtime trên trang web, Studio sáng tạo, backend thời gian thực và trang quản trị.',
+      a1: 'Nhận diện khối div, cô lập Shadow DOM, lớp Canvas + VFX',
+      a2: 'Vanilla ES Modules, Live Sandbox, cắt/tách nền, Dark Mode & VI/EN',
+      a3: 'Node.js 24, SQLite, đồng bộ SSE realtime, khóa Pro phía server',
+      a4: 'Console TOTP 2FA, bảo mật CSRF/CSP, smoke test Chrome & Edge CDP',
+      galHeading: 'Bộ sưu tập minh họa',
+      galSub: 'Chỉ sử dụng nhân vật gốc của Kinarium. Thả file GIF/PNG vào assets/ để tự động thay khung chờ.',
+      ph1: 'Đi bộ, kéo thả, leo mặt div, rơi và tiếp đất',
+      ph2: 'Bản đồ 3 chấm 16:9 và dịch chuyển giữa hoạt ảnh',
+      ph3: 'Giao diện 3 vùng tông kem ấm và xanh rêu',
+      ph4: 'Chế độ Forest Dark đồng bộ cùng Popup',
+      g1Title: 'Tương tác vật lý trên trang web',
+      g1Sub: 'Bộ chạy sprite Shadow DOM tương tác trực tiếp với khối div',
+      g2Title: 'Lớp hiệu ứng VFX & Teleport',
+      g2Sub: 'Đồng bộ hiệu ứng và hủy sạch khi bị ngắt tương tác',
+      g3Title: 'Studio 3 vùng (Nền sáng)',
+      g3Sub: 'Danh sách thu nhỏ, Live Sandbox, Timeline ngang & Inspector',
+      g4Title: 'Studio 3 vùng (Forest Dark)',
+      g4Sub: 'Tông tối dịu mắt kèm chuyển đổi nhanh VI / EN',
+      roadHeading: 'Devlog & Lộ trình',
+      roadSub: 'Các cột mốc phát triển hướng tới bản chính thức v1.0.0 trên Chrome Web Store.',
+      r1Title: 'v0.9.x Bộ chạy Companion & Hiệu ứng',
+      r1Body: 'Shadow DOM renderer, leo khối div, nối Fall sang Land, xoa đầu, quy tắc tương tác, VFX 16:9 và Teleport.',
+      r2Title: 'v0.9.11-dev Studio 3 vùng, Dark Mode & VI/EN',
+      r2Body: 'Thiết kế lại workspace 3 vùng, nền tối Forest Dark, tooltip (?), cuộn ngang Timeline và song ngữ 0 framework.',
+      r3Title: 'AI tạo Sprite đa hành động (Chibi & Padoru)',
+      r3Body: 'Khóa ngoại hình nhân vật mẫu, chọn preset Chibi đa hành động hoặc Padoru 2 hành động nhẹ nhàng.',
+      r4Title: 'v1.0.0 Phát hành chính thức',
+      r4Body: 'Triển khai cloud, thanh toán thật, quy trình kiểm duyệt cộng đồng và đưa lên Chrome Web Store.',
+      footerNote: '© 2026 Kinarium bởi Fierur · Tiện ích mã nguồn đóng đang phát triển.',
+      backTop: 'Lên đầu trang',
+    };
+
+    const EN = {};
+    for (const key of Object.keys(VI)) {
+      const node = document.querySelector(`[data-i18n="${key}"]`);
+      if (node) EN[key] = node.textContent.trim();
+    }
+
+    const themeBtn = document.getElementById('theme-toggle');
+    const langBtn = document.getElementById('lang-toggle');
+
+    let theme = localStorage.getItem('kinarium.showcase.theme') === 'dark' ? 'dark' : 'light';
+    let lang = localStorage.getItem('kinarium.showcase.lang') === 'vi' ? 'vi' : 'en';
+
+    function applyPrefs() {
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.lang = lang;
+      themeBtn.textContent = theme === 'dark' ? (lang === 'vi' ? 'Sáng' : 'Light') : (lang === 'vi' ? 'Tối' : 'Dark');
+      langBtn.textContent = lang === 'en' ? 'VI' : 'EN';
+      const dict = lang === 'vi' ? VI : EN;
+      for (const el of document.querySelectorAll('[data-i18n]')) {
+        const key = el.dataset.i18n;
+        if (dict[key]) el.textContent = dict[key];
+      }
+    }
+
+    themeBtn.addEventListener('click', () => {
+      theme = theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('kinarium.showcase.theme', theme);
+      applyPrefs();
+    });
+
+    langBtn.addEventListener('click', () => {
+      lang = lang === 'en' ? 'vi' : 'en';
+      localStorage.setItem('kinarium.showcase.lang', lang);
+      applyPrefs();
+    });
+
+    applyPrefs();
+  </script>
+</body>
+</html>
